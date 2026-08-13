@@ -1,0 +1,24 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-red: #da1f26;
+  --color-brand-red-dark: #b3181e;
+  --color-brand-black: #0d0d0d;
+  --color-brand-charcoal: #1a1a1a;
+  --color-whatsapp: #25d366;
+  --color-whatsapp-dark: #1ebe5b;
+
+  --font-sans: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    color: var(--color-brand-charcoal);
+    background-color: #ffffff;
+  }
+}
