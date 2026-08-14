@@ -1,72 +1,84 @@
 import gift from "../assets/images/gift.jpg";
+import iphoneBoxes from "../assets/images/iphone-boxes.jpg";
+import Reveal from "../components/Reveal";
+import PageHero from "../components/PageHero";
 
 export default function About() {
   return (
     <div>
-      <section className="bg-brand-black text-white">
-        <div className="mx-auto max-w-6xl px-4 py-16 text-center sm:px-6">
-          <h1 className="text-3xl font-extrabold sm:text-4xl">About / Why Niwa</h1>
-          <p className="mx-auto mt-3 max-w-2xl text-white/70">
-            Built on trust — because that's what sells a UK-used device.
-          </p>
-        </div>
-      </section>
+      <PageHero
+        title="Why Niwa"
+        subtitle="Built on trust — because that's what sells a UK-used device."
+        image={iphoneBoxes}
+      />
 
-      <section className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-        <div className="grid items-center gap-10 md:grid-cols-2">
-          <div>
-            <h2 className="text-2xl font-extrabold text-brand-black">The Clean Stock Promise</h2>
-            <p className="mt-4 text-sm leading-relaxed text-neutral-600">
-              Every secondhand and UK-used device that enters Niwa Gadgets goes through strict
-              quality vetting before it ever reaches the shelf. We guarantee each unit is{" "}
-              <strong>100% clean, scratch-free, and dent-free</strong> — no exceptions. If it
-              doesn't meet that standard, it doesn't go out with our name on it.
-            </p>
-            <p className="mt-4 text-sm leading-relaxed text-neutral-600">
-              Our on-site technicians don't just sell devices — they know them inside out. That
-              same expertise backs every repair and upgrade we do in the shop.
-            </p>
-          </div>
-          <div>
-            <img src={gift} alt="Niwa Gadgets — Clean Stock" className="w-full rounded-3xl object-cover shadow-lg" />
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-neutral-50 py-16">
+      <section className="bg-white py-20 sm:py-28">
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <div className="grid gap-6 sm:grid-cols-3">
-            <div className="rounded-2xl bg-white p-6 shadow-sm">
-              <h3 className="text-lg font-bold text-brand-black">Local Pickup</h3>
-              <p className="mt-2 text-sm text-neutral-500">
-                Visit the storefront at Pioneer Mall, browse physical stock, or drop off a device
-                for assessment.
+          <div className="grid items-center gap-14 md:grid-cols-2 md:gap-20">
+            <Reveal>
+              <span className="text-sm font-semibold uppercase tracking-wide text-brand-red">
+                The Clean Stock Promise
+              </span>
+              <h2 className="mt-3 text-3xl font-bold tracking-tight text-brand-black sm:text-4xl">
+                100% clean, scratch-free, dent-free. No exceptions.
+              </h2>
+              <p className="mt-5 max-w-md leading-relaxed text-neutral-500">
+                Every secondhand and UK-used device that enters Niwa Gadgets goes through strict
+                quality vetting before it ever reaches the shelf. If it doesn't meet that
+                standard, it doesn't go out with our name on it.
               </p>
-            </div>
-            <div className="rounded-2xl bg-white p-6 shadow-sm">
-              <h3 className="text-lg font-bold text-brand-black">Countrywide Shipping</h3>
-              <p className="mt-2 text-sm text-neutral-500">
-                Fast, reliable delivery from our Kampala hub to any destination across Uganda.
+              <p className="mt-4 max-w-md leading-relaxed text-neutral-500">
+                Our on-site technicians don't just sell devices — they know them inside out. That
+                same expertise backs every repair and upgrade we do in the shop.
               </p>
-            </div>
-            <div className="rounded-2xl bg-white p-6 shadow-sm">
-              <h3 className="text-lg font-bold text-brand-black">Cross-Border Reach</h3>
-              <p className="mt-2 text-sm text-neutral-500">
-                We ship across East Africa, bringing Clean Stock to customers beyond Kampala.
-              </p>
-            </div>
+            </Reveal>
+            <Reveal delay={0.1} y={32}>
+              <div className="overflow-hidden rounded-[2rem] shadow-xl">
+                <img src={gift} alt="Niwa Gadgets — Clean Stock" className="w-full object-cover" />
+              </div>
+            </Reveal>
           </div>
         </div>
       </section>
 
-      <section className="mx-auto max-w-3xl px-4 py-16 text-center sm:px-6">
-        <h2 className="text-2xl font-extrabold text-brand-black">Real Stock, Real People</h2>
-        <p className="mt-4 text-sm leading-relaxed text-neutral-600">
-          Niwa Gadgets started as a shop floor in Pioneer Mall and grew on the back of one idea:
-          buying a phone shouldn't feel like a gamble. Every device we sell is one we'd hand to
-          our own family — and every repair is handled by hands that know the hardware. That's the
-          standard behind the name.
-        </p>
+      <section className="border-t border-black/5 bg-neutral-50 py-20 sm:py-28">
+        <div className="mx-auto max-w-6xl px-4 sm:px-6">
+          <div className="grid gap-10 sm:grid-cols-3">
+            {[
+              {
+                title: "Local Pickup",
+                body: "Visit the storefront at Pioneer Mall, browse physical stock, or drop off a device for assessment.",
+              },
+              {
+                title: "Countrywide Shipping",
+                body: "Fast, reliable delivery from our Kampala hub to any destination across Uganda.",
+              },
+              {
+                title: "Cross-Border Reach",
+                body: "We ship across East Africa, bringing Clean Stock to customers beyond Kampala.",
+              },
+            ].map((item, i) => (
+              <Reveal key={item.title} delay={i * 0.08}>
+                <h3 className="text-lg font-bold tracking-tight text-brand-black">{item.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-500">{item.body}</p>
+              </Reveal>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="bg-white py-20 sm:py-28">
+        <Reveal>
+          <div className="mx-auto max-w-2xl px-4 text-center sm:px-6">
+            <h2 className="text-3xl font-bold tracking-tight text-brand-black">Real Stock, Real People</h2>
+            <p className="mt-5 leading-relaxed text-neutral-500">
+              Niwa Gadgets started as a shop floor in Pioneer Mall and grew on the back of one
+              idea: buying a phone shouldn't feel like a gamble. Every device we sell is one we'd
+              hand to our own family — and every repair is handled by hands that know the
+              hardware. That's the standard behind the name.
+            </p>
+          </div>
+        </Reveal>
       </section>
     </div>
   );

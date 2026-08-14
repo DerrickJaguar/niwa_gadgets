@@ -8,7 +8,7 @@
   --color-whatsapp: #25d366;
   --color-whatsapp-dark: #1ebe5b;
 
-  --font-sans: "Manrope", system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, sans-serif;
 }
 
 @layer base {
@@ -20,5 +20,10 @@
     font-family: var(--font-sans);
     color: var(--color-brand-charcoal);
     background-color: #ffffff;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3 {
+    letter-spacing: -0.02em;
   }
 }
