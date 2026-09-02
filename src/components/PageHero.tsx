@@ -10,7 +10,7 @@ export default function PageHero({
   image: string;
 }) {
   return (
-    <section className="relative overflow-hidden bg-brand-black text-white">
+    <section className="bg-grain relative overflow-hidden bg-brand-black text-white">
       <div className="absolute inset-0">
         <img src={image} alt="" className="h-full w-full object-cover object-top opacity-30" />
       </div>

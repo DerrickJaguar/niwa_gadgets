@@ -1,4 +1,5 @@
 import { useState, type FormEvent } from "react";
+import { motion } from "framer-motion";
 import Reveal from "../components/Reveal";
 import PageHero from "../components/PageHero";
 import macbooks from "../assets/images/macbooks.jpg";
@@ -117,12 +118,15 @@ export default function Services() {
                   placeholder="Describe the problem"
                 />
               </div>
-              <button
+              <motion.button
                 type="submit"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: "spring", stiffness: 400, damping: 24 }}
                 className="flex w-full items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-whatsapp-dark"
               >
                 Book a Repair on WhatsApp
-              </button>
+              </motion.button>
             </form>
           </Reveal>
         </div>

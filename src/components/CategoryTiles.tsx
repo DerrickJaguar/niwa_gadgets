@@ -3,6 +3,7 @@ import ambassador from "../assets/images/ambassador.jpg";
 import macbooks from "../assets/images/macbooks.jpg";
 import gift from "../assets/images/gift.jpg";
 import Reveal from "./Reveal";
+import CountUp from "./CountUp";
 import { products, type ProductCategory } from "../data/products";
 
 const tiles: { category: ProductCategory; label: string; image: string }[] = [
@@ -44,7 +45,7 @@ export default function CategoryTiles() {
                 <div className="pointer-events-none absolute -bottom-6 -left-6 h-32 w-32 rounded-full bg-brand-red/40 opacity-0 blur-3xl transition-opacity duration-500 group-hover:opacity-70" />
                 <div className="absolute inset-x-0 bottom-0 p-5 sm:p-6">
                   <span className="text-xs font-semibold uppercase tracking-wide text-white/60">
-                    {counts[tile.category] ?? 0} devices
+                    <CountUp value={counts[tile.category] ?? 0} /> devices
                   </span>
                   <div className="mt-1 flex items-center justify-between">
                     <span className="text-2xl font-extrabold tracking-tight text-white sm:text-3xl">{tile.label}</span>

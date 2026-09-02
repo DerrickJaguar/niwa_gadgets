@@ -6,9 +6,12 @@ import macbooks from "../assets/images/macbooks.jpg";
 import Reveal from "../components/Reveal";
 import FeatureSpread from "../components/FeatureSpread";
 import CategoryTiles from "../components/CategoryTiles";
-import ProductCard from "../components/ProductCard";
+import ProductCarousel from "../components/ProductCarousel";
+import MotionLink from "../components/MotionLink";
 import { products } from "../data/products";
 import { site, whatsappLink, telLink } from "../data/site";
+
+const springTap = { type: "spring" as const, stiffness: 400, damping: 24 };
 
 const featuredIds = [
   "iphone-15-pro-max",
@@ -27,7 +30,7 @@ export default function Home() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative min-h-[100svh] overflow-hidden bg-brand-black text-white sm:min-h-[92vh]">
+      <section className="bg-grain relative min-h-[100svh] overflow-hidden bg-brand-black text-white sm:min-h-[92vh]">
         <div className="absolute inset-0 md:left-[46%]">
           <motion.img
             initial={{ scale: 1.12, opacity: 0 }}
@@ -50,13 +53,9 @@ export default function Home() {
               initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-              className="text-5xl font-bold leading-[1.02] tracking-tight sm:text-6xl md:text-7xl"
+              className="text-[clamp(2.5rem,6vw+1rem,4.75rem)] font-bold leading-[1.05] tracking-tight"
             >
-              Your Trusted
-              <br />
-              Plug for <span className="text-brand-red">Premium</span>
-              <br />
-              Gadgets.
+              Your Trusted Plug for <span className="text-brand-red">Premium</span> Gadgets.
             </motion.h1>
             <motion.p
               initial={{ opacity: 0, y: 24 }}
@@ -73,12 +72,15 @@ export default function Home() {
               transition={{ duration: 0.8, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
               className="mt-9 flex flex-col items-start gap-3 sm:flex-row sm:items-center sm:gap-4"
             >
-              <Link
+              <MotionLink
                 to="/shop"
-                className="rounded-full bg-brand-red px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(218,31,38,0.35)] transition-transform hover:scale-[1.03] active:scale-[0.98]"
+                whileHover={{ scale: 1.04 }}
+                whileTap={{ scale: 0.96 }}
+                transition={springTap}
+                className="rounded-full bg-brand-red px-7 py-3.5 text-sm font-semibold text-white shadow-[0_8px_30px_rgba(218,31,38,0.35)]"
               >
                 Browse Our Catalog
-              </Link>
+              </MotionLink>
               <a
                 href={whatsappLink("Hi Niwa Gadgets, I'd like to book a repair.")}
                 target="_blank"
@@ -114,12 +116,14 @@ export default function Home() {
         title="Every UK-used device is hand-verified."
         description="Dent-free, scratch-free, structurally sound — no exceptions. If it doesn't meet the standard, it doesn't leave our shop with our name on it."
         image={iphoneBoxes}
+        stats={["Dent-free", "Scratch-free", "Fully tested"]}
       />
       <FeatureSpread
         eyebrow="Delivery"
         title="From our Kampala hub to your door — anywhere in East Africa."
         description="Fast, reliable shipping across Uganda, with cross-border delivery for customers beyond it. A local shop with regional reach."
         image={macbooks}
+        stats={["Countrywide", "Cross-border", "Fast dispatch"]}
         reverse
         dark
       />
@@ -140,18 +144,8 @@ export default function Home() {
           </Reveal>
         </div>
 
-        <div
-          className="mt-10 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-2 [-ms-overflow-style:none] [scrollbar-width:none] sm:mx-auto sm:max-w-6xl sm:grid sm:snap-none sm:grid-cols-3 sm:gap-x-5 sm:gap-y-10 sm:overflow-visible sm:px-6 sm:pb-0 lg:grid-cols-6 [&::-webkit-scrollbar]:hidden"
-        >
-          {featured.map((product, i) => (
-            <Reveal
-              key={product.id}
-              delay={i * 0.06}
-              className="w-[62%] shrink-0 snap-start sm:w-auto sm:shrink"
-            >
-              <ProductCard product={product} />
-            </Reveal>
-          ))}
+        <div className="mt-10">
+          <ProductCarousel products={featured} />
         </div>
 
         <div className="mx-auto max-w-6xl px-4 sm:px-6">
@@ -194,7 +188,7 @@ export default function Home() {
       </section>
 
       {/* Repair teaser */}
-      <section className="relative overflow-hidden bg-brand-red">
+      <section className="bg-grain relative overflow-hidden bg-brand-red">
         <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_right,_rgba(0,0,0,0.2),_transparent_60%)]" />
         <Reveal>
           <div className="relative mx-auto flex max-w-6xl flex-col items-center gap-6 px-4 py-16 text-center text-white sm:px-6 sm:py-20 md:flex-row md:justify-between md:text-left">
@@ -204,12 +198,15 @@ export default function Home() {
                 Our on-site technicians handle repairs and hardware upgrades — fast, precise, and local.
               </p>
             </div>
-            <Link
+            <MotionLink
               to="/services"
-              className="shrink-0 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-brand-red transition-transform hover:scale-[1.03]"
+              whileHover={{ scale: 1.04 }}
+              whileTap={{ scale: 0.96 }}
+              transition={springTap}
+              className="shrink-0 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-brand-red"
             >
               Book a Repair
-            </Link>
+            </MotionLink>
           </div>
         </Reveal>
       </section>

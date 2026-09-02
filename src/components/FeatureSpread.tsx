@@ -1,4 +1,4 @@
-import { useRef, type ReactNode } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import Reveal from "./Reveal";
 
@@ -7,6 +7,7 @@ export default function FeatureSpread({
   title,
   description,
   image,
+  stats,
   reverse = false,
   dark = false,
   action,
@@ -15,6 +16,7 @@ export default function FeatureSpread({
   title: string;
   description: string;
   image: string;
+  stats?: string[];
   reverse?: boolean;
   dark?: boolean;
   action?: ReactNode;
@@ -22,9 +24,10 @@ export default function FeatureSpread({
   const frameRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: frameRef, offset: ["start end", "end start"] });
   const y = useTransform(scrollYProgress, [0, 1], [-28, 28]);
+  const [loaded, setLoaded] = useState(false);
 
   return (
-    <section className={dark ? "bg-brand-black text-white" : "bg-white text-brand-black"}>
+    <section className={`${dark ? "bg-grain bg-brand-black text-white" : "bg-white text-brand-black"}`}>
       <div className="mx-auto max-w-6xl px-4 py-24 sm:px-6 md:py-32">
         <div
           className={`grid items-center gap-12 md:grid-cols-2 md:gap-16 lg:gap-20 ${
@@ -39,6 +42,23 @@ export default function FeatureSpread({
             <p className={`mt-5 max-w-md text-base leading-relaxed sm:text-lg ${dark ? "text-white/60" : "text-neutral-500"}`}>
               {description}
             </p>
+            {stats && stats.length > 0 && (
+              <div className="mt-6 flex flex-wrap gap-2">
+                {stats.map((stat) => (
+                  <span
+                    key={stat}
+                    className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold ${
+                      dark ? "bg-white/10 text-white/85" : "bg-neutral-100 text-neutral-700"
+                    }`}
+                  >
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" className="text-brand-red">
+                      <path d="M20 6L9 17l-5-5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    {stat}
+                  </span>
+                ))}
+              </div>
+            )}
             {action && <div className="mt-8">{action}</div>}
           </Reveal>
           <Reveal delay={0.1} y={40}>
@@ -50,7 +70,10 @@ export default function FeatureSpread({
                 style={{ y }}
                 src={image}
                 alt=""
-                className="absolute inset-x-0 -top-10 -bottom-10 h-[calc(100%+80px)] w-full object-cover"
+                onLoad={() => setLoaded(true)}
+                className={`absolute inset-x-0 -top-10 -bottom-10 h-[calc(100%+80px)] w-full object-cover transition-opacity duration-700 ease-out ${
+                  loaded ? "opacity-100" : "opacity-0"
+                }`}
               />
             </div>
           </Reveal>

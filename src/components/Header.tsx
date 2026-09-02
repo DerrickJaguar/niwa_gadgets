@@ -51,14 +51,17 @@ export default function Header() {
         </nav>
 
         <div className="flex items-center gap-2">
-          <a
+          <motion.a
             href={whatsappLink("Hi Niwa Gadgets, I'd like to know more about your stock.")}
             target="_blank"
             rel="noreferrer"
+            whileHover={{ scale: 1.05 }}
+            whileTap={{ scale: 0.95 }}
+            transition={{ type: "spring", stiffness: 400, damping: 24 }}
             className="hidden items-center gap-1.5 rounded-full bg-whatsapp px-4 py-1.5 text-[13px] font-semibold text-white transition-colors hover:bg-whatsapp-dark sm:flex"
           >
             WhatsApp Us
-          </a>
+          </motion.a>
           <button
             type="button"
             aria-label="Toggle menu"

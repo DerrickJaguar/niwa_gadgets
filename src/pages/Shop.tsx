@@ -37,9 +37,8 @@ export default function Shop() {
         </div>
 
         <div className="mx-auto mt-8 max-w-2xl rounded-2xl bg-brand-red/5 p-4 text-center text-sm text-brand-red">
-          Our UK-used inventory moves exceptionally fast. Tap{" "}
-          <strong className="font-semibold">“Check Availability”</strong> on any card to confirm
-          color options and today's price with our sales desk.
+          Our UK-used inventory moves exceptionally fast. Tap any device to confirm color options
+          and today's price with our sales desk on WhatsApp.
         </div>
       </Reveal>
 

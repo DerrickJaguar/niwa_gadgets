@@ -1,3 +1,4 @@
+import { motion } from "framer-motion";
 import Reveal from "../components/Reveal";
 import PageHero from "../components/PageHero";
 import ambassador from "../assets/images/ambassador.jpg";
@@ -55,14 +56,17 @@ export default function Contact() {
                 </div>
               </div>
 
-              <a
+              <motion.a
                 href={whatsappLink("Hi Niwa Gadgets, I'd like to get in touch.")}
                 target="_blank"
                 rel="noreferrer"
+                whileHover={{ scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+                transition={{ type: "spring", stiffness: 400, damping: 24 }}
                 className="mt-8 flex items-center justify-center gap-2 rounded-full bg-whatsapp px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-whatsapp-dark"
               >
                 Chat on WhatsApp
-              </a>
+              </motion.a>
             </Reveal>
 
             <Reveal delay={0.1} y={32}>
