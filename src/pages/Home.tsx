@@ -1,8 +1,11 @@
 import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import ambassador from "../assets/images/ambassador.jpg";
+import ambassadorWebp from "../assets/images/ambassador.webp";
 import iphoneBoxes from "../assets/images/iphone-boxes.jpg";
+import iphoneBoxesWebp from "../assets/images/iphone-boxes.webp";
 import macbooks from "../assets/images/macbooks.jpg";
+import macbooksWebp from "../assets/images/macbooks.webp";
 import Reveal from "../components/Reveal";
 import FeatureSpread from "../components/FeatureSpread";
 import CategoryTiles from "../components/CategoryTiles";
@@ -32,14 +35,17 @@ export default function Home() {
       {/* Hero */}
       <section className="bg-grain relative min-h-[100svh] overflow-hidden bg-brand-black text-white sm:min-h-[92vh]">
         <div className="absolute inset-0 md:left-[46%]">
-          <motion.img
-            initial={{ scale: 1.12, opacity: 0 }}
-            animate={{ scale: 1, opacity: 1 }}
-            transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
-            src={ambassador}
-            alt="Niwa Gadgets — premium stock"
-            className="h-full w-full object-cover object-top"
-          />
+          <picture>
+            <source srcSet={ambassadorWebp} type="image/webp" />
+            <motion.img
+              initial={{ scale: 1.12, opacity: 0 }}
+              animate={{ scale: 1, opacity: 1 }}
+              transition={{ duration: 1.4, ease: [0.16, 1, 0.3, 1] }}
+              src={ambassador}
+              alt="Niwa Gadgets — premium stock"
+              className="h-full w-full object-cover object-top"
+            />
+          </picture>
         </div>
 
         {/* scrims: near-opaque on mobile so overlaid text stays legible; left-to-right fade on desktop split */}
@@ -116,6 +122,7 @@ export default function Home() {
         title="Every UK-used device is hand-verified."
         description="Dent-free, scratch-free, structurally sound — no exceptions. If it doesn't meet the standard, it doesn't leave our shop with our name on it."
         image={iphoneBoxes}
+        imageWebp={iphoneBoxesWebp}
         stats={["Dent-free", "Scratch-free", "Fully tested"]}
       />
       <FeatureSpread
@@ -123,6 +130,7 @@ export default function Home() {
         title="From our Kampala hub to your door — anywhere in East Africa."
         description="Fast, reliable shipping across Uganda, with cross-border delivery for customers beyond it. A local shop with regional reach."
         image={macbooks}
+        imageWebp={macbooksWebp}
         stats={["Countrywide", "Cross-border", "Fast dispatch"]}
         reverse
         dark

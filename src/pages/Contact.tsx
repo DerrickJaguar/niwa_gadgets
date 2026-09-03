@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import Reveal from "../components/Reveal";
 import PageHero from "../components/PageHero";
 import ambassador from "../assets/images/ambassador.jpg";
+import ambassadorWebp from "../assets/images/ambassador.webp";
 import { site, telLink, whatsappLink } from "../data/site";
 
 export default function Contact() {
@@ -11,6 +12,7 @@ export default function Contact() {
         title="Visit Us or Order Online"
         subtitle="Shop PD117, Pioneer Mall, Kampala Road. Drop off your device for an assessment or browse physical stock in person."
         image={ambassador}
+        imageWebp={ambassadorWebp}
       />
 
       <section className="bg-white py-20 sm:py-28">

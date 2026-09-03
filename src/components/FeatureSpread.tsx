@@ -7,6 +7,7 @@ export default function FeatureSpread({
   title,
   description,
   image,
+  imageWebp,
   stats,
   reverse = false,
   dark = false,
@@ -16,6 +17,7 @@ export default function FeatureSpread({
   title: string;
   description: string;
   image: string;
+  imageWebp?: string;
   stats?: string[];
   reverse?: boolean;
   dark?: boolean;
@@ -66,15 +68,18 @@ export default function FeatureSpread({
               ref={frameRef}
               className="relative h-[340px] overflow-hidden rounded-[2rem] bg-neutral-100 shadow-2xl sm:h-[420px] md:h-[480px]"
             >
-              <motion.img
-                style={{ y }}
-                src={image}
-                alt=""
-                onLoad={() => setLoaded(true)}
-                className={`absolute inset-x-0 -top-10 -bottom-10 h-[calc(100%+80px)] w-full object-cover transition-opacity duration-700 ease-out ${
-                  loaded ? "opacity-100" : "opacity-0"
-                }`}
-              />
+              <picture>
+                {imageWebp && <source srcSet={imageWebp} type="image/webp" />}
+                <motion.img
+                  style={{ y }}
+                  src={image}
+                  alt=""
+                  onLoad={() => setLoaded(true)}
+                  className={`absolute inset-x-0 -top-10 -bottom-10 h-[calc(100%+80px)] w-full object-cover transition-opacity duration-700 ease-out ${
+                    loaded ? "opacity-100" : "opacity-0"
+                  }`}
+                />
+              </picture>
             </div>
           </Reveal>
         </div>

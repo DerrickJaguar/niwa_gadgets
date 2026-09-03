@@ -1,15 +1,19 @@
 import { Link } from "react-router-dom";
 import ambassador from "../assets/images/ambassador.jpg";
+import ambassadorWebp from "../assets/images/ambassador.webp";
 import macbooks from "../assets/images/macbooks.jpg";
+import macbooksWebp from "../assets/images/macbooks.webp";
 import gift from "../assets/images/gift.jpg";
+import giftWebp from "../assets/images/gift.webp";
 import Reveal from "./Reveal";
 import CountUp from "./CountUp";
+import Picture from "./Picture";
 import { products, type ProductCategory } from "../data/products";
 
-const tiles: { category: ProductCategory; label: string; image: string }[] = [
-  { category: "Smartphones", label: "Smartphones", image: ambassador },
-  { category: "Computers & Laptops", label: "Laptops", image: macbooks },
-  { category: "Tech Accessories", label: "Accessories", image: gift },
+const tiles: { category: ProductCategory; label: string; image: string; imageWebp: string }[] = [
+  { category: "Smartphones", label: "Smartphones", image: ambassador, imageWebp: ambassadorWebp },
+  { category: "Computers & Laptops", label: "Laptops", image: macbooks, imageWebp: macbooksWebp },
+  { category: "Tech Accessories", label: "Accessories", image: gift, imageWebp: giftWebp },
 ];
 
 const counts = products.reduce<Record<string, number>>((acc, p) => {
@@ -36,8 +40,9 @@ export default function CategoryTiles() {
                 to={`/shop?category=${encodeURIComponent(tile.category)}`}
                 className="group relative block aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-neutral-900 shadow-md transition-all duration-300 ease-out hover:-translate-y-1.5 hover:shadow-2xl sm:aspect-[3/4]"
               >
-                <img
+                <Picture
                   src={tile.image}
+                  webpSrc={tile.imageWebp}
                   alt={tile.label}
                   className="h-full w-full object-cover object-top transition-transform duration-500 ease-out group-hover:scale-110"
                 />

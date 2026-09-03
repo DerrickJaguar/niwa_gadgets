@@ -1,7 +1,10 @@
 import gift from "../assets/images/gift.jpg";
+import giftWebp from "../assets/images/gift.webp";
 import iphoneBoxes from "../assets/images/iphone-boxes.jpg";
+import iphoneBoxesWebp from "../assets/images/iphone-boxes.webp";
 import Reveal from "../components/Reveal";
 import PageHero from "../components/PageHero";
+import Picture from "../components/Picture";
 
 export default function About() {
   return (
@@ -10,6 +13,7 @@ export default function About() {
         title="Why Niwa"
         subtitle="Built on trust — because that's what sells a UK-used device."
         image={iphoneBoxes}
+        imageWebp={iphoneBoxesWebp}
       />
 
       <section className="bg-white py-20 sm:py-28">
@@ -34,7 +38,7 @@ export default function About() {
             </Reveal>
             <Reveal delay={0.1} y={32}>
               <div className="overflow-hidden rounded-[2rem] shadow-xl">
-                <img src={gift} alt="Niwa Gadgets — Clean Stock" className="w-full object-cover" />
+                <Picture src={gift} webpSrc={giftWebp} alt="Niwa Gadgets — Clean Stock" className="w-full object-cover" />
               </div>
             </Reveal>
           </div>

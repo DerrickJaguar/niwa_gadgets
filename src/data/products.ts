@@ -10,20 +10,32 @@ export interface Product {
   condition: ProductCondition;
   spec: string;
   image: string;
+  imageWebp?: string;
   badge?: ProductBadge;
   price?: string;
+  batteryHealth?: number;
 }
 
 import iphoneBoxes from "../assets/images/iphone-boxes.jpg";
+import iphoneBoxesWebp from "../assets/images/iphone-boxes.webp";
 import macbooks from "../assets/images/macbooks.jpg";
+import macbooksWebp from "../assets/images/macbooks.webp";
 import gift from "../assets/images/gift.jpg";
+import giftWebp from "../assets/images/gift.webp";
 import phoneMockup from "../assets/images/phone-mockup.jpg";
+import phoneMockupWebp from "../assets/images/phone-mockup.webp";
 import chargerCable from "../assets/images/charger-cable.jpg";
+import chargerCableWebp from "../assets/images/charger-cable.webp";
 import earbuds from "../assets/images/earbuds.jpg";
+import earbudsWebp from "../assets/images/earbuds.webp";
 import samsungGalaxy from "../assets/images/samsung-galaxy.jpg";
+import samsungGalaxyWebp from "../assets/images/samsung-galaxy.webp";
 import googlePixel from "../assets/images/google-pixel.jpg";
+import googlePixelWebp from "../assets/images/google-pixel.webp";
 import dellLaptop from "../assets/images/dell-laptop.jpg";
+import dellLaptopWebp from "../assets/images/dell-laptop.webp";
 import hpLaptop from "../assets/images/hp-laptop.jpg";
+import hpLaptopWebp from "../assets/images/hp-laptop.webp";
 
 export const products: Product[] = [
   {
@@ -34,6 +46,7 @@ export const products: Product[] = [
     condition: "Brand New",
     spec: "256GB · Sealed box",
     image: iphoneBoxes,
+    imageWebp: iphoneBoxesWebp,
     badge: "New",
   },
   {
@@ -44,6 +57,8 @@ export const products: Product[] = [
     condition: "UK-Used",
     spec: "128GB · Clean Stock verified",
     image: phoneMockup,
+    imageWebp: phoneMockupWebp,
+    batteryHealth: 91,
   },
   {
     id: "samsung-galaxy-s24",
@@ -53,6 +68,7 @@ export const products: Product[] = [
     condition: "Brand New",
     spec: "256GB · Sealed box",
     image: samsungGalaxy,
+    imageWebp: samsungGalaxyWebp,
     badge: "New",
   },
   {
@@ -63,6 +79,7 @@ export const products: Product[] = [
     condition: "Brand New",
     spec: "128GB · Sealed box",
     image: googlePixel,
+    imageWebp: googlePixelWebp,
     badge: "New",
   },
   {
@@ -73,6 +90,7 @@ export const products: Product[] = [
     condition: "Brand New",
     spec: "M-series · Sealed box",
     image: macbooks,
+    imageWebp: macbooksWebp,
     badge: "Best Seller",
   },
   {
@@ -83,6 +101,8 @@ export const products: Product[] = [
     condition: "UK-Used",
     spec: "Core i7 · SSD upgraded",
     image: dellLaptop,
+    imageWebp: dellLaptopWebp,
+    batteryHealth: 87,
   },
   {
     id: "hp-laptop",
@@ -92,6 +112,8 @@ export const products: Product[] = [
     condition: "UK-Used",
     spec: "Core i5 · Full HD touch",
     image: hpLaptop,
+    imageWebp: hpLaptopWebp,
+    batteryHealth: 84,
   },
   {
     id: "gift-bundle",
@@ -101,6 +123,7 @@ export const products: Product[] = [
     condition: "Brand New",
     spec: "Curated tech gift box",
     image: gift,
+    imageWebp: giftWebp,
   },
   {
     id: "charger-cable",
@@ -110,6 +133,7 @@ export const products: Product[] = [
     condition: "Brand New",
     spec: "Original & compatible options",
     image: chargerCable,
+    imageWebp: chargerCableWebp,
   },
   {
     id: "wireless-earbuds",
@@ -119,6 +143,7 @@ export const products: Product[] = [
     condition: "Brand New",
     spec: "Noise isolating · Charging case",
     image: earbuds,
+    imageWebp: earbudsWebp,
   },
 ];
 

@@ -81,7 +81,7 @@ export default function Shop() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.2 }}
-            className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 lg:grid-cols-4"
+            className="mt-10 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3 lg:grid-cols-[repeat(auto-fit,minmax(220px,1fr))]"
           >
             {filtered.map((product) => (
               <ProductCard key={product.id} product={product} />

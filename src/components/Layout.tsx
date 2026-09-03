@@ -1,13 +1,16 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Outlet, useLocation } from "react-router-dom";
 import Header from "./Header";
 import Footer from "./Footer";
 import WhatsAppButton from "./WhatsAppButton";
 import ScrollProgress from "./ScrollProgress";
+import MobileTabBar from "./MobileTabBar";
+import SearchOverlay from "./SearchOverlay";
 
 export default function Layout() {
   const location = useLocation();
+  const [searchOpen, setSearchOpen] = useState(false);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -16,8 +19,8 @@ export default function Layout() {
   return (
     <div className="flex min-h-screen flex-col">
       <ScrollProgress />
-      <Header />
-      <main className="flex-1">
+      <Header onSearchClick={() => setSearchOpen(true)} />
+      <main className="flex-1 pb-16 md:pb-0">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname}
@@ -32,6 +35,8 @@ export default function Layout() {
       </main>
       <Footer />
       <WhatsAppButton />
+      <MobileTabBar onSearchClick={() => setSearchOpen(true)} />
+      <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
     </div>
   );
 }

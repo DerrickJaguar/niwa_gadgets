@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { useState } from "react";
 import type { Product } from "../data/products";
 import { whatsappLink } from "../data/site";
+import Picture from "./Picture";
 
 export default function ProductCard({ product }: { product: Product }) {
   const [loaded, setLoaded] = useState(false);
@@ -24,8 +25,18 @@ export default function ProductCard({ product }: { product: Product }) {
             {product.badge}
           </span>
         )}
-        <img
+        <span
+          className={`absolute right-3 top-3 z-10 rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide shadow-sm ${
+            product.condition === "Brand New"
+              ? "bg-gradient-to-r from-amber-300 to-yellow-500 text-amber-950"
+              : "bg-gradient-to-r from-slate-200 to-slate-400 text-slate-800"
+          }`}
+        >
+          {product.condition}
+        </span>
+        <Picture
           src={product.image}
+          webpSrc={product.imageWebp}
           alt={product.name}
           loading="lazy"
           onLoad={() => setLoaded(true)}
@@ -40,19 +51,19 @@ export default function ProductCard({ product }: { product: Product }) {
         </span>
       </div>
       <div className="mt-4 flex flex-1 flex-col gap-1.5 px-0.5">
-        <div className="flex items-center gap-2">
-          <span className="text-[11px] font-semibold uppercase tracking-wide text-neutral-400">{product.brand}</span>
-          <span className="h-1 w-1 rounded-full bg-neutral-300" />
-          <span
-            className={`text-[11px] font-semibold uppercase tracking-wide ${
-              product.condition === "Brand New" ? "text-brand-red" : "text-neutral-400"
-            }`}
-          >
-            {product.condition}
-          </span>
-        </div>
+        <span className="text-[11px] font-semibold uppercase tracking-wide text-neutral-400">{product.brand}</span>
         <h3 className="text-[17px] font-semibold tracking-tight text-brand-black">{product.name}</h3>
         <p className="text-sm text-neutral-500">{product.spec}</p>
+        {product.batteryHealth && (
+          <span className="mt-0.5 inline-flex w-fit items-center gap-1.5 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-semibold text-emerald-700">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
+              <rect x="2" y="7" width="18" height="10" rx="2" />
+              <path d="M22 10v4" strokeLinecap="round" />
+              <path d="M6 12h8" strokeLinecap="round" />
+            </svg>
+            {product.batteryHealth}% Battery Health
+          </span>
+        )}
         <span className="mt-1 inline-flex items-center gap-1 text-[13px] font-semibold text-brand-red">
           Chat for price
           <svg

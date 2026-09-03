@@ -3,6 +3,7 @@ import { motion } from "framer-motion";
 import Reveal from "../components/Reveal";
 import PageHero from "../components/PageHero";
 import macbooks from "../assets/images/macbooks.jpg";
+import macbooksWebp from "../assets/images/macbooks.webp";
 import { whatsappLink } from "../data/site";
 
 export default function Services() {
@@ -20,6 +21,7 @@ export default function Services() {
         title="Services"
         subtitle="More than a reseller — a place to maintain your devices too."
         image={macbooks}
+        imageWebp={macbooksWebp}
       />
 
       <section className="bg-white py-20 sm:py-28">

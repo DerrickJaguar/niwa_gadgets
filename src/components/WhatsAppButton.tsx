@@ -2,7 +2,7 @@ import { whatsappLink } from "../data/site";
 
 export default function WhatsAppButton() {
   return (
-    <div className="fixed bottom-5 right-5 z-50 h-14 w-14">
+    <div className="fixed bottom-5 right-5 z-50 hidden h-14 w-14 md:block">
       <span
         className="absolute inset-0 animate-ping rounded-full bg-whatsapp opacity-40"
         style={{ animationDuration: "2.6s" }}
