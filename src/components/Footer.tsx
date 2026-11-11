@@ -9,7 +9,9 @@ export default function Footer() {
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-wide text-neutral-400">Explore</h3>
             <ul className="mt-4 space-y-2.5 text-sm text-neutral-600">
-              <li><Link to="/shop" className="hover:text-brand-black">Shop</Link></li>
+              <li><Link to="/shop" className="hover:text-brand-black">Shop all</Link></li>
+              <li><Link to="/cart" className="hover:text-brand-black">Your cart</Link></li>
+              <li><Link to="/saved" className="hover:text-brand-black">Saved items</Link></li>
               <li><Link to="/services" className="hover:text-brand-black">Services</Link></li>
               <li><Link to="/about" className="hover:text-brand-black">About / Why Niwa</Link></li>
               <li><Link to="/contact" className="hover:text-brand-black">Contact / Visit Us</Link></li>
@@ -56,7 +58,15 @@ export default function Footer() {
           </div>
 
           <div>
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-neutral-400">Niwa Gadgets</h3>
+            <h3 className="text-xs font-semibold uppercase tracking-wide text-neutral-400">
+              Ordering
+            </h3>
+            <ul className="mt-4 space-y-2.5 text-sm text-neutral-600">
+              <li>Free collection at Pioneer Mall</li>
+              <li>Kampala delivery from UGX 10,000</li>
+              <li>Pay by MTN MoMo, Airtel Money, cash or bank</li>
+              <li>Prices in UGX, confirmed on WhatsApp</li>
+            </ul>
             <p className="mt-4 text-sm leading-relaxed text-neutral-600">
               Your trusted plug for premium gadgets &amp; expert repairs in Kampala.
             </p>

@@ -1,8 +1,11 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { NavLink } from "react-router-dom";
+import { NavLink, Link } from "react-router-dom";
 import logo from "../assets/images/logo.jpg";
 import { site, whatsappLink } from "../data/site";
+import { useCart } from "../store/cart";
+import { useWishlist } from "../store/wishlist";
+import { formatUGX } from "../lib/format";
 
 const navLinks = [
   { to: "/", label: "Home" },
@@ -14,6 +17,8 @@ const navLinks = [
 
 export default function Header({ onSearchClick }: { onSearchClick: () => void }) {
   const [open, setOpen] = useState(false);
+  const { count, subtotal, openCart } = useCart();
+  const { count: savedCount } = useWishlist();
 
   return (
     <header className="sticky top-0 z-40 border-b border-black/5 bg-white/75 backdrop-blur-xl backdrop-saturate-150">
@@ -50,7 +55,7 @@ export default function Header({ onSearchClick }: { onSearchClick: () => void })
           ))}
         </nav>
 
-        <div className="flex items-center gap-2">
+        <div className="flex items-center gap-1 sm:gap-2">
           <button
             type="button"
             onClick={onSearchClick}
@@ -62,6 +67,26 @@ export default function Header({ onSearchClick }: { onSearchClick: () => void })
               <path d="M21 21l-4.3-4.3" strokeLinecap="round" />
             </svg>
           </button>
+
+          <Link
+            to="/saved"
+            aria-label={`Saved items${savedCount > 0 ? ` (${savedCount})` : ""}`}
+            className="relative hidden h-9 w-9 items-center justify-center rounded-full text-brand-charcoal/70 transition-colors hover:bg-neutral-100 hover:text-brand-black md:flex"
+          >
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+              <path
+                d="M12 20s-7-4.6-7-9.6A4.4 4.4 0 0 1 12 7.4 4.4 4.4 0 0 1 19 10.4c0 5-7 9.6-7 9.6Z"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </svg>
+            {savedCount > 0 && (
+              <span className="absolute -right-0.5 -top-0.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-black px-1 text-[10px] font-bold text-white">
+                {savedCount}
+              </span>
+            )}
+          </Link>
+
           <motion.a
             href={whatsappLink("Hi Niwa Gadgets, I'd like to know more about your stock.")}
             target="_blank"
@@ -69,10 +94,45 @@ export default function Header({ onSearchClick }: { onSearchClick: () => void })
             whileHover={{ scale: 1.05 }}
             whileTap={{ scale: 0.95 }}
             transition={{ type: "spring", stiffness: 400, damping: 24 }}
-            className="hidden items-center gap-1.5 rounded-full bg-whatsapp px-4 py-1.5 text-[13px] font-semibold text-white transition-colors hover:bg-whatsapp-dark sm:flex"
+            className="hidden items-center gap-1.5 rounded-full bg-whatsapp px-4 py-1.5 text-[13px] font-semibold text-white transition-colors hover:bg-whatsapp-dark lg:flex"
           >
             WhatsApp Us
           </motion.a>
+
+          {/* Cart — the one control that must never be more than a tap away */}
+          <button
+            type="button"
+            onClick={openCart}
+            aria-label={count > 0 ? `Open cart, ${count} items` : "Open cart"}
+            className="relative flex min-h-9 items-center gap-2 rounded-full bg-brand-black px-3 py-1.5 text-white transition-colors hover:bg-brand-charcoal"
+          >
+            <span className="relative">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M4 7h16l-1.2 11a2 2 0 0 1-2 1.8H7.2a2 2 0 0 1-2-1.8L4 7Z" strokeLinecap="round" strokeLinejoin="round" />
+                <path d="M9 7V5.5a3 3 0 0 1 6 0V7" strokeLinecap="round" />
+              </svg>
+              <AnimatePresence>
+                {count > 0 && (
+                  <motion.span
+                    key={count}
+                    initial={{ scale: 0.4, opacity: 0 }}
+                    animate={{ scale: 1, opacity: 1 }}
+                    exit={{ scale: 0.4, opacity: 0 }}
+                    transition={{ type: "spring", stiffness: 500, damping: 24 }}
+                    className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-brand-red px-1 text-[10px] font-bold text-white"
+                  >
+                    {count}
+                  </motion.span>
+                )}
+              </AnimatePresence>
+            </span>
+            {count > 0 && (
+              <span className="hidden text-[13px] font-semibold tabular-nums sm:inline">
+                {formatUGX(subtotal)}
+              </span>
+            )}
+          </button>
+
           <button
             type="button"
             aria-label="Toggle menu"
@@ -116,6 +176,22 @@ export default function Header({ onSearchClick }: { onSearchClick: () => void })
                   {link.label}
                 </NavLink>
               ))}
+              <NavLink
+                to="/saved"
+                onClick={() => setOpen(false)}
+                className={({ isActive }) =>
+                  `flex items-center justify-between rounded-lg px-3 py-3 text-[17px] font-medium ${
+                    isActive ? "text-brand-red" : "text-brand-charcoal"
+                  }`
+                }
+              >
+                Saved items
+                {savedCount > 0 && (
+                  <span className="flex h-5 min-w-5 items-center justify-center rounded-full bg-brand-black px-1.5 text-[11px] font-bold text-white">
+                    {savedCount}
+                  </span>
+                )}
+              </NavLink>
               <a
                 href={whatsappLink("Hi Niwa Gadgets, I'd like to know more about your stock.")}
                 target="_blank"

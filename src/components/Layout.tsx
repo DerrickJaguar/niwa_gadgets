@@ -7,6 +7,7 @@ import WhatsAppButton from "./WhatsAppButton";
 import ScrollProgress from "./ScrollProgress";
 import MobileTabBar from "./MobileTabBar";
 import SearchOverlay from "./SearchOverlay";
+import CartDrawer from "./CartDrawer";
 
 export default function Layout() {
   const location = useLocation();
@@ -20,7 +21,8 @@ export default function Layout() {
     <div className="flex min-h-screen flex-col">
       <ScrollProgress />
       <Header onSearchClick={() => setSearchOpen(true)} />
-      <main className="flex-1 pb-16 md:pb-0">
+      {/* Bottom padding clears the mobile tab bar plus the safe-area inset. */}
+      <main className="flex-1 pb-[calc(3.9rem+env(safe-area-inset-bottom))] md:pb-0">
         <AnimatePresence mode="wait" initial={false}>
           <motion.div
             key={location.pathname}
@@ -37,6 +39,7 @@ export default function Layout() {
       <WhatsAppButton />
       <MobileTabBar onSearchClick={() => setSearchOpen(true)} />
       <SearchOverlay open={searchOpen} onClose={() => setSearchOpen(false)} />
+      <CartDrawer />
     </div>
   );
 }

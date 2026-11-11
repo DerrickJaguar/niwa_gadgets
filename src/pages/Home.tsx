@@ -10,8 +10,9 @@ import Reveal from "../components/Reveal";
 import FeatureSpread from "../components/FeatureSpread";
 import CategoryTiles from "../components/CategoryTiles";
 import ProductCarousel from "../components/ProductCarousel";
+import ProductCard from "../components/ProductCard";
 import MotionLink from "../components/MotionLink";
-import { products } from "../data/products";
+import { products, savingsPercent } from "../data/products";
 import { site, whatsappLink, telLink } from "../data/site";
 
 const springTap = { type: "spring" as const, stiffness: 400, damping: 24 };
@@ -29,6 +30,11 @@ export default function Home() {
   const featured = featuredIds
     .map((id) => products.find((p) => p.id === id))
     .filter((p): p is (typeof products)[number] => Boolean(p));
+
+  const deals = products
+    .filter((p) => p.compareAtPrice && p.compareAtPrice > p.price && p.stock > 0)
+    .sort((a, b) => (savingsPercent(b) ?? 0) - (savingsPercent(a) ?? 0))
+    .slice(0, 4);
 
   return (
     <div>
@@ -165,6 +171,43 @@ export default function Home() {
           </Link>
         </div>
       </section>
+
+      {/* Price-drop deals */}
+      {deals.length > 0 && (
+        <section className="border-t border-black/5 bg-neutral-50 py-16 sm:py-20">
+          <div className="mx-auto max-w-6xl px-4 sm:px-6">
+            <Reveal>
+              <div className="flex items-end justify-between gap-4">
+                <div>
+                  <span className="inline-flex items-center gap-1.5 rounded-full bg-brand-red/10 px-3 py-1 text-[11px] font-bold uppercase tracking-wide text-brand-red">
+                    Price drops
+                  </span>
+                  <h2 className="mt-3 text-3xl font-bold tracking-tight text-brand-black sm:text-4xl">
+                    This week's deals
+                  </h2>
+                  <p className="mt-2 text-neutral-500">
+                    Reduced while stock lasts — add to cart and we'll hold it for you.
+                  </p>
+                </div>
+                <Link
+                  to="/shop"
+                  className="hidden shrink-0 text-sm font-semibold text-brand-red hover:text-brand-red-dark sm:block"
+                >
+                  Shop all →
+                </Link>
+              </div>
+            </Reveal>
+
+            <div className="mt-8 grid grid-cols-2 gap-x-4 gap-y-9 sm:grid-cols-4 sm:gap-x-5">
+              {deals.map((product, i) => (
+                <Reveal key={product.id} delay={i * 0.06}>
+                  <ProductCard product={product} />
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* Social proof */}
       <section className="border-t border-black/5 bg-neutral-50 py-20 text-center sm:py-24">
